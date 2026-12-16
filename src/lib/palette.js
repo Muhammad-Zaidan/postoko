@@ -86,3 +86,24 @@ export function onColor(hex) {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#111111' : '#ffffff';
 }
+
+/** Linear mix of two hex colours; t=0 → a, t=1 → b. */
+export function mix(a, b, t) {
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const ch = (p, s) => (p >> s) & 255;
+  const out = [16, 8, 0].map((s) => Math.round(ch(pa, s) + (ch(pb, s) - ch(pa, s)) * t));
+  return `#${out.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+export function accentVars(accent) {
+  return {
+    '--accent': accent,
+    '--on-accent': onColor(accent),
+    '--tint': mix(accent, '#ffffff', 0.86),
+    '--paper': mix(accent, '#ffffff', 0.93),
+    '--deep': mix(accent, '#000000', 0.45),
+  };
+}
+
+export const PRESET_COLORS = ['#f97316', '#ef4444', '#ec4899', '#8b5cf6', '#2563eb', '#0891b2', '#10b981', '#ca8a04', '#78350f', '#111111'];

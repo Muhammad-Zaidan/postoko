@@ -244,7 +244,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 footer a{text-decoration:none;font-weight:600}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .2s}
 .fab:hover{transform:scale(1.06)}
-dialog{border:0;padding:0;border-radius:calc(var(--r) + 6px);width:min(960px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--text);box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}
+dialog{border:0;padding:0;margin:auto;inset:0;border-radius:calc(var(--r) + 6px);width:min(960px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--text);box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}
 dialog::backdrop{background:rgba(10,10,15,.6);backdrop-filter:blur(4px)}
 .pd{display:grid;grid-template-columns:1fr 1fr}
 .pd .gal{background:var(--surface)}
@@ -335,6 +335,7 @@ ${wa ? `<a class="fab" href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent),S=D.store,byId={};D.items.forEach(function(p){byId[p.id]=p});
 var grid=document.getElementById('grid'),cards=[].slice.call(grid.children),q=document.getElementById('q'),sort=document.getElementById('sort'),empty=document.getElementById('empty'),cat='';
+var rs=function(u){try{history.replaceState(null,'',u)}catch(x){}};
 var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
 var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function apply(){
@@ -361,12 +362,12 @@ function open(id,push){var p=byId[id];if(!p)return;
   '<button class="btn btn-ghost" type="button" data-share>Bagikan produk</button></div></div>';
   [].forEach.call(pd.querySelectorAll('.thumbs button'),function(b){b.addEventListener('click',function(){pd.querySelector('.main').src=b.dataset.src;[].forEach.call(pd.querySelectorAll('.thumbs button'),function(x){x.setAttribute('aria-current',x===b)})})});
   pd.querySelector('[data-share]').addEventListener('click',function(){var url=location.href.split('#')[0]+'#produk-'+id;if(navigator.share)navigator.share({title:p.name,url:url}).catch(function(){});else navigator.clipboard.writeText(url).then(function(){this.textContent='Link disalin ✓'}.bind(this))});
-  if(!dlg.open)dlg.showModal();if(push!==false)history.replaceState(null,'','#produk-'+id);
+  if(!dlg.open)dlg.showModal();if(push!==false)rs('#produk-'+id);
 }
 grid.addEventListener('click',function(ev){var c=ev.target.closest('.card');if(c)open(c.dataset.id)});
 dlg.querySelector('.close').addEventListener('click',function(){dlg.close()});
 dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
-dlg.addEventListener('close',function(){if(/^#produk-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
+dlg.addEventListener('close',function(){if(/^#produk-/.test(location.hash))rs(location.pathname+location.search)});
 var m=location.hash.match(/^#produk-(.+)$/);if(m)open(decodeURIComponent(m[1]),false);
 })();
 </script>
