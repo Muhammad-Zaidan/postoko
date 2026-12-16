@@ -361,7 +361,7 @@ function open(id,push){var p=byId[id];if(!p)return;
   (S.wa?'<a class="btn btn-wa" href="https://wa.me/'+S.wa+'?text='+waMsg+'" target="_blank" rel="noopener">Pesan via WhatsApp</a>':'')+
   '<button class="btn btn-ghost" type="button" data-share>Bagikan produk</button></div></div>';
   [].forEach.call(pd.querySelectorAll('.thumbs button'),function(b){b.addEventListener('click',function(){pd.querySelector('.main').src=b.dataset.src;[].forEach.call(pd.querySelectorAll('.thumbs button'),function(x){x.setAttribute('aria-current',x===b)})})});
-  pd.querySelector('[data-share]').addEventListener('click',function(){var url=location.href.split('#')[0]+'#produk-'+id;if(navigator.share)navigator.share({title:p.name,url:url}).catch(function(){});else navigator.clipboard.writeText(url).then(function(){this.textContent='Link disalin ✓'}.bind(this))});
+  pd.querySelector('[data-share]').addEventListener('click',function(){var url=location.href.split('#')[0]+'#produk-'+id;if(navigator.share)navigator.share({title:p.name,url:url}).catch(function(){});else navigator.clipboard.writeText(url).then(function(){this.textContent='Link disalin ✓'}.bind(this)).catch(function(){prompt('Salin link produk:',url)})});
   if(!dlg.open)dlg.showModal();if(push!==false)rs('#produk-'+id);
 }
 grid.addEventListener('click',function(ev){var c=ev.target.closest('.card');if(c)open(c.dataset.id)});

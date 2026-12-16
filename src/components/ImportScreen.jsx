@@ -89,7 +89,7 @@ export default function ImportScreen({ onLoaded }) {
         {state.error ? (
           <div className="alert" role="alert">
             <b>{state.error}</b>
-            {state.hint === 'bookmarklet' || state.hint === 'nobackend' ? <span> Gunakan <b>Bookmarklet</b> di bawah — bekerja 100% karena berjalan di browser kamu sendiri.</span> : null}
+            {state.hint === 'bookmarklet' ? <span> Gunakan <b>Bookmarklet</b> di bawah — bekerja 100% karena berjalan di browser kamu sendiri.</span> : null}
           </div>
         ) : backend === false ? (
           <div className="note">Versi ini berjalan tanpa server, jadi pengambilan otomatis dari link tidak aktif. Pakai <b>Bookmarklet</b> (paling akurat) atau <b>Tempel data</b> di bawah.</div>
