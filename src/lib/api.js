@@ -5,8 +5,9 @@ import { normalizeStore } from './normalize.js';
 // they are not, and the app falls back to the bookmarklet + manual import.
 let backendProbe;
 export function hasBackend() {
-  backendProbe ??= fetch('./api/scrape', { method: 'GET' })
-    .then(async (r) => r.status === 400 && (r.headers.get('content-type') || '').includes('json'))
+  backendProbe ??= fetch('./api/scrape?ping=1')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => d?.ok === true)
     .catch(() => false);
   return backendProbe;
 }

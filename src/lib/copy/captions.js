@@ -246,7 +246,7 @@ export function productCaption(product, store, { tone = 'santai', variant = 0 } 
 
 export function catalogCaption(store, products, { tone = 'santai', variant = 0 } = {}) {
   const cat = detectStoreCategory(products);
-  const r = rng(`${store.name}:catalog:${tone}:${variant}`);
+  const r = rng(`${store.name}:${products.map((p) => p.id).join(',')}:catalog:${tone}:${variant}`);
   const list = products.slice(0, 6);
   const head = r.pick(
     {

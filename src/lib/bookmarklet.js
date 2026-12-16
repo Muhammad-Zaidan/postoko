@@ -177,7 +177,7 @@ function collector(APP) {
   function shopMeta() {
     var title = metaC('og:title') || document.title;
     var h1 = txt(document.querySelector('h1'));
-    var name = (h1 && h1.length < 60 ? h1 : title.split(/\s[|\-–]\s/)[0]).replace(/^(jual produk|toko)\s+/i, '');
+    var name = (h1 && h1.length < 60 ? h1 : title.split(/\s[|\-–]\s/)[0]).replace(/^jual produk\s+/i, '').replace(/\s*\|.*$/, '');
     return { name: name, description: metaC('og:description') || metaC('description'), avatar: metaC('og:image') };
   }
 

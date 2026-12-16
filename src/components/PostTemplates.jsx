@@ -41,6 +41,7 @@ function Price({ p, big = 76 }) {
 function Sorot({ p, store, t, fmt }) {
   return (
     <div className="pt pt-sorot">
+      {fmt.id !== 'square' ? <Img src={p.image} className="pt-cover-bg" alt="" width={400} /> : null}
       <Img src={p.image} className="pt-cover" alt={t.name} />
       <div className="pt-shade" />
       <div className="pt-top">
@@ -122,12 +123,12 @@ function Bukti({ p, store, t }) {
           <span className="dim">{'★★★★★'.slice(stars)}</span> <b>{String(p.rating).replace('.', ',')}</b>
         </div>
       ) : null}
-      <div className="pt-bukti-card">
-        <Img src={p.image} className="pt-bukti-img" alt={t.name} width={600} />
-        <div>
-          <div className="pt-bukti-name">{t.name}</div>
-          <Price p={p} big={54} />
-        </div>
+      <div className="pt-bukti-photo">
+        <Img src={p.image} className="pt-fill" alt={t.name} />
+      </div>
+      <div className="pt-bukti-foot">
+        <div className="pt-bukti-name">{t.name}</div>
+        <Price p={p} big={60} />
       </div>
     </div>
   );

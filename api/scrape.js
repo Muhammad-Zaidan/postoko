@@ -9,6 +9,7 @@ export default async function handler(req, res) {
   const limit = Math.min(100, Math.max(1, parseInt(params.get('limit'), 10) || 60));
   res.setHeader('access-control-allow-origin', '*');
   res.setHeader('content-type', 'application/json; charset=utf-8');
+  if (params.has('ping')) return send(res, 200, { ok: true });
   if (!url) return send(res, 400, { error: 'Parameter url wajib diisi.' });
 
   const key = `${url}|${limit}`;

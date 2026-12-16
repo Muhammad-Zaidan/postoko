@@ -126,7 +126,7 @@ function CatalogCard({ products, store, settings, registerExport, page }) {
   const cat = detectStoreCategory(products);
   const titles = ['Produk Terlaris', 'Koleksi Favorit', 'Wajib Punya', `Pilihan ${cat.label}`];
   const title = titles[(variant + page) % titles.length];
-  const cap = useMemo(() => catalogCaption(store, products, { tone: settings.tone, variant }), [store, products, settings.tone, variant]);
+  const cap = useMemo(() => catalogCaption(store, products, { tone: settings.tone, variant: variant + page * 7 }), [store, products, settings.tone, variant, page]);
   useEffect(() => setEdited(null), [settings.tone, products]);
   const caption = edited ?? cap.full;
   const fileBase = `${slug(store.name)}-katalog-${page + 1}-${fmt.id}`;
@@ -173,7 +173,15 @@ function Segmented({ options, value, onChange, label }) {
 
 export default function PostStudio({ store, products, settings, setSettings }) {
   const exporters = useRef(new Map());
-  const registerExport = useMemo(() => (id, fn) => exporters.current.set(id, fn), []);
+  const registerExport = useMemo(
+    () => (id, fn) => {
+      exporters.current.set(id, fn);
+      return () => {
+        if (exporters.current.get(id) === fn) exporters.current.delete(id);
+      };
+    },
+    [],
+  );
   const [zipping, setZipping] = useState(null);
   const toast = useToast();
   const set = (k) => (v) => setSettings((s) => ({ ...s, [k]: v }));
