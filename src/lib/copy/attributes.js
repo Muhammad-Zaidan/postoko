@@ -43,6 +43,8 @@ const BADGES = [
   [/\b(waterproof|anti ?air)\b/i, 'Tahan air'],
 ];
 
+const COLOR_RUN = new RegExp(`\\b(?:(?:${COLORS.join('|')})\\b[\\s,/&]*){2,}`, 'gi');
+
 // Words that only exist in titles for search ranking — removed for display.
 const NOISE = /\b(murah|termurah|promo|diskon|sale|bisa cod|cod|ready stock|ready|free ongkir|gratis ongkir|best ?seller|terlaris|viral|hits|kekinian|terbaru|new|original|ori|grosir|bayar ditempat|cuci gudang|flash sale|realpict|real pict|big ?sale|bonus)\b|100%/gi;
 
@@ -53,11 +55,15 @@ export function shortName(name, maxLen = 42) {
     .replace(/[|•★☆✨🔥⚡]+/gu, ' - ')
     .split(/\s[-–|/]\s|,/)[0]
     .replace(NOISE, ' ')
+    // size runs ("S M L XL") and colour runs are listed as facts, not in the name
+    .replace(/\b(?:(?:XXS|XS|S|M|L|XL|XXL|XXXL|[2-5]XL)\b[\s,/]*){2,}/g, ' ')
+    .replace(COLOR_RUN, ' ')
     .replace(/\s+/g, ' ')
     .replace(/^[\s\-–]+|[\s\-–]+$/g, '')
     .trim();
   if (s.length < 3) s = original;
-  if (s === s.toUpperCase() && /[A-Z]{3}/.test(s)) {
+  const letters = s.replace(/[^\p{L}]/gu, '');
+  if (letters.length > 3 && letters.replace(/[^\p{Lu}]/gu, '').length / letters.length > 0.8) {
     s = s.toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, sp, c) => sp + c.toUpperCase());
   }
   if (s.length <= maxLen) return s;
