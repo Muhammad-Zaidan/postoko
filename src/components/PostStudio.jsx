@@ -7,7 +7,17 @@ import { imgSrc } from '../lib/api.js';
 import { nodeToPng, download, zipFiles, slug, copyText } from '../lib/exporter.js';
 import { useToast } from './Toast.jsx';
 
-const PREVIEW_W = 340;
+const previewWidth = () => Math.max(220, Math.min(340, (typeof window === 'undefined' ? 1200 : window.innerWidth) - 66));
+
+function usePreviewWidth() {
+  const [w, setW] = useState(previewWidth);
+  useEffect(() => {
+    const on = () => setW(previewWidth());
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
+  return w;
+}
 
 function useAccent(product, mode, fixed) {
   const [auto, setAuto] = useState(null);
@@ -24,9 +34,10 @@ function useAccent(product, mode, fixed) {
 }
 
 function Frame({ fmt, accent, frameRef, children }) {
-  const scale = PREVIEW_W / fmt.w;
+  const width = usePreviewWidth();
+  const scale = width / fmt.w;
   return (
-    <div className="post-preview" style={{ width: PREVIEW_W, height: fmt.h * scale }}>
+    <div className="post-preview" style={{ width, height: fmt.h * scale }}>
       <div
         ref={frameRef}
         className="post-frame"
