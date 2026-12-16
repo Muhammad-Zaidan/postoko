@@ -1,4 +1,8 @@
-# Etalase 🛍️
+<p align="center"><img src="public/logo.svg" alt="Etalase" height="64"></p>
+
+# Etalase
+
+**Live:** https://muhammad-zaidan.github.io/etalase/
 
 **Link toko Tokopedia / Shopee → post Instagram, caption + hashtag, dan website toko online.**
 Gratis, tanpa daftar, tanpa AI berbayar.
@@ -42,6 +46,8 @@ npm run dev     # http://localhost:5173 — frontend + /api dalam satu server
 npm test        # unit test: parser harga, deteksi link, caption, importer, scraper (fetch di-mock), keamanan website
 npm run build   # hasil di dist/
 ```
+
+Logo: `public/logo.svg` (logo + nama), `public/favicon.svg` (ikon etalase toko dengan kanopi), `public/og.png` (gambar preview saat link dibagikan, 1200×630).
 
 Stack: React 18 + Vite, `html-to-image` (ekspor PNG), `jszip`, font Plus Jakarta Sans (self-hosted). Gambar diproksikan lewat [wsrv.nl](https://wsrv.nl) (CDN gambar open-source gratis) agar cepat, berformat WebP, dan aman untuk canvas.
 

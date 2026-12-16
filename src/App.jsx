@@ -4,6 +4,7 @@ import PostStudio from './components/PostStudio.jsx';
 import SiteStudio from './components/SiteStudio.jsx';
 import { StorePanel, ProductList } from './components/Sidebar.jsx';
 import Img from './components/Img.jsx';
+import Logo from './components/Logo.jsx';
 import { useToast } from './components/Toast.jsx';
 import { readImportHash } from './lib/bookmarklet.js';
 import { normalizeStore, formatCount } from './lib/normalize.js';
@@ -67,7 +68,7 @@ export default function App() {
     <div className="app">
       <header className="appbar">
         <button className="logo-btn" onClick={() => store && confirm('Mulai dengan toko lain? Perubahan pada toko ini akan diganti.') && setStoreRaw(null)}>
-          <span className="logo-mark">E</span>
+          <Logo size={32} />
           <span>Etalase</span>
         </button>
         {store ? (
