@@ -28,7 +28,7 @@ Tips:
   • Pasang link website di bio Instagram kamu.
   • Bagikan link produk langsung: tambahkan #produk-<id> di akhir link
     (tombol "Bagikan produk" di website sudah otomatis membuat link ini).
-  • Ingin mengubah isi? Buat ulang di Etalase lalu unggah lagi file index.html.
+  • Ingin mengubah isi? Buat ulang di Postoko lalu unggah lagi file index.html.
 `;
 
 export default function SiteStudio({ store, products, settings, setSettings }) {

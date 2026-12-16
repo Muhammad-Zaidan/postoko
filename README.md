@@ -1,13 +1,13 @@
-<p align="center"><img src="public/logo.svg" alt="Etalase" height="64"></p>
+<p align="center"><img src="public/logo.svg" alt="Postoko" height="64"></p>
 
-# Etalase
+# Postoko
 
-**Live:** https://muhammad-zaidan.github.io/etalase/
+**Live:** https://muhammad-zaidan.github.io/postoko/
 
 **Link toko Tokopedia / Shopee → post Instagram, caption + hashtag, dan website toko online.**
 Gratis, tanpa daftar, tanpa AI berbayar.
 
-Tempel link toko (atau produk), lalu Etalase membuat:
+Tempel link toko (atau produk), lalu Postoko membuat:
 
 | | |
 |---|---|
@@ -19,7 +19,7 @@ Tempel link toko (atau produk), lalu Etalase membuat:
 
 1. **Tempel link** → otomatis lewat server (`/api/scrape`). Hanya aktif kalau di-deploy ke **Vercel** atau dijalankan dengan `npm run dev`.
    Tokopedia memakai gateway GraphQL publiknya. Shopee memakai API v4, tapi Shopee sering memblokir IP server (anti-bot).
-2. **Bookmarklet** (paling andal): seret tombol *Kirim ke Etalase* ke bookmark bar, buka halaman toko/produk di Tokopedia/Shopee, lalu klik bookmark-nya. Bookmarklet berjalan di browser pengguna sendiri: mencoba API marketplace (same-origin), kalau gagal membaca kartu produk di layar. Data dikirim ke Etalase lewat URL hash, tanpa server.
+2. **Bookmarklet** (paling andal): seret tombol *Kirim ke Postoko* ke bookmark bar, buka halaman toko/produk di Tokopedia/Shopee, lalu klik bookmark-nya. Bookmarklet berjalan di browser pengguna sendiri: mencoba API marketplace (same-origin), kalau gagal membaca kartu produk di layar. Data dikirim ke Postoko lewat URL hash, tanpa server.
 3. **Tempel data**: JSON dari bookmarklet, tabel CSV/TSV dari Excel/Google Sheets (kolom `nama`, `harga`, opsional `harga coret`, `gambar`, `link`, `terjual`, `rating`, `stok`, `deskripsi`), atau satu produk per baris (`Kaos Polos - Rp45.000 - https://foto.jpg`).
 4. **Toko contoh**: untuk mencoba semua fitur.
 
@@ -29,7 +29,7 @@ Produk bisa diedit, ditambah, atau dihapus. Info toko (WhatsApp, Instagram, kota
 
 **Vercel (fitur lengkap, termasuk ambil data otomatis dari link)**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Muhammad-Zaidan/etalase)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Muhammad-Zaidan/postoko)
 
 Tidak perlu konfigurasi. `vercel.json` sudah mengatur build dan fungsi `api/scrape.js` serta `api/img.js` (proxy gambar supaya PNG bisa diekspor).
 
@@ -47,7 +47,7 @@ npm test        # unit test: parser harga, deteksi link, caption, importer, scra
 npm run build   # hasil di dist/
 ```
 
-Logo: `public/logo.svg` (logo + nama), `public/favicon.svg` (ikon etalase toko dengan kanopi), `public/og.png` (gambar preview saat link dibagikan, 1200×630).
+Logo: `public/logo.svg` (logo + nama), `public/favicon.svg` (tile post + tile toko), `public/og.png` (gambar preview saat link dibagikan, 1200×630).
 
 Stack: React 18 + Vite, `html-to-image` (ekspor PNG), `jszip`, font Plus Jakarta Sans (self-hosted). Gambar diproksikan lewat [wsrv.nl](https://wsrv.nl) (CDN gambar open-source gratis) agar cepat, berformat WebP, dan aman untuk canvas.
 

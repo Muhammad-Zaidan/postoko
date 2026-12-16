@@ -9,7 +9,7 @@ import { useToast } from './components/Toast.jsx';
 import { readImportHash } from './lib/bookmarklet.js';
 import { normalizeStore, formatCount } from './lib/normalize.js';
 
-const KEY = 'etalase:v1';
+const KEY = 'postoko:v1';
 const DEFAULT_POST = { template: 'sorot', format: 'portrait', colorMode: 'auto', color: '#f97316', tone: 'santai' };
 const DEFAULT_SITE = { theme: 'modern', accentMode: 'auto', accent: '#f97316', headline: '', about: '', optimize: true };
 const MARKET = { tokopedia: 'Tokopedia', shopee: 'Shopee' };
@@ -69,7 +69,7 @@ export default function App() {
       <header className="appbar">
         <button className="logo-btn" onClick={() => store && confirm('Mulai dengan toko lain? Perubahan pada toko ini akan diganti.') && setStoreRaw(null)}>
           <Logo size={32} />
-          <span>Etalase</span>
+          <span>post<b>oko</b></span>
         </button>
         {store ? (
           <>
@@ -89,7 +89,7 @@ export default function App() {
             <button className="btn ghost sm panel-toggle" onClick={() => setPanelOpen((v) => !v)}>☰ Produk ({selected.size})</button>
           </>
         ) : (
-          <a className="gh" href="https://github.com/Muhammad-Zaidan/etalase" target="_blank" rel="noreferrer">GitHub</a>
+          <a className="gh" href="https://github.com/Muhammad-Zaidan/postoko" target="_blank" rel="noreferrer">GitHub</a>
         )}
       </header>
 

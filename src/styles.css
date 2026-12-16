@@ -96,6 +96,7 @@ textarea.input { resize: vertical; }
   backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); border-bottom: 1px solid var(--border);
 }
 .logo-btn { display: flex; align-items: center; gap: 10px; border: 0; background: none; cursor: pointer; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; padding: 0; }
+.logo-btn b { color: var(--brand); font-weight: 800; }
 .gh { margin-left: auto; font-weight: 600; font-size: 14px; color: var(--muted); text-decoration: none; }
 .store-chip { display: flex; align-items: center; gap: 10px; min-width: 0; padding-left: 16px; border-left: 1px solid var(--border); }
 .store-chip b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }

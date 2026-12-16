@@ -47,12 +47,12 @@ export async function zipFiles(files) {
 }
 
 export const slug = (s) =>
-  String(s || 'etalase')
+  String(s || 'postoko')
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '')
-    .slice(0, 50) || 'etalase';
+    .slice(0, 50) || 'postoko';
 
 export async function copyText(text) {
   try {

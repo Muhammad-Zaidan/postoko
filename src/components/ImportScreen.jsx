@@ -61,7 +61,7 @@ export default function ImportScreen({ onLoaded }) {
           <br />
           jadi <em>konten Instagram</em> &amp; <em>website toko</em>.
         </h1>
-        <p className="lead">Tempel link toko atau produk. Etalase otomatis membuat desain post, caption + hashtag yang sesuai produkmu, dan website toko online siap pakai.</p>
+        <p className="lead">Tempel link toko atau produk. Postoko otomatis membuat desain post, caption + hashtag yang sesuai produkmu, dan website toko online siap pakai.</p>
 
         <form className="url-form" onSubmit={submit}>
           <div className={`url-input ${target ? `is-${target.source}` : ''}`}>
@@ -124,22 +124,22 @@ export default function ImportScreen({ onLoaded }) {
                   Seret tombol ini ke <b>bookmark bar</b> browser kamu (desktop):
                   <div className="bm-row">
                     <a className="bm-btn" ref={bmRef} onClick={(e) => { e.preventDefault(); alert('Jangan diklik di sini — seret (drag) tombol ini ke bookmark bar, lalu klik saat sedang membuka halaman toko Tokopedia/Shopee.'); }} draggable>
-                      🛍️ Kirim ke Etalase
+                      🛍️ Kirim ke Postoko
                     </a>
                     <span className="muted">← seret ke bookmark bar</span>
                   </div>
                 </li>
                 <li>Buka halaman <b>toko</b> atau <b>produk</b> kamu di Tokopedia / Shopee (boleh sambil login).</li>
-                <li>Klik bookmark <b>“Kirim ke Etalase”</b>. Produk terbaca otomatis, lalu klik <b>Buka di Etalase</b>.</li>
+                <li>Klik bookmark <b>“Kirim ke Postoko”</b>. Produk terbaca otomatis, lalu klik <b>Buka di Postoko</b>.</li>
               </ol>
-              <p className="muted small">Bookmark bar tidak terlihat? Tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>). Data hanya berpindah dari tab marketplace ke Etalase di browser kamu — tidak lewat server mana pun.</p>
+              <p className="muted small">Bookmark bar tidak terlihat? Tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>). Data hanya berpindah dari tab marketplace ke Postoko di browser kamu — tidak lewat server mana pun.</p>
             </div>
             <div className="bm-why">
               <b>Kenapa bookmarklet?</b>
               <p>Tokopedia & Shopee sering memblokir pengambilan data dari server. Bookmarklet membaca data persis seperti yang kamu lihat di browser — jadi selalu berhasil, gratis, dan datanya akurat (harga, diskon, terjual, rating).</p>
               <details>
                 <summary>Pakai di HP?</summary>
-                <p>Di HP, buka halaman toko lewat Chrome, salin daftar produk (nama & harga) ke tab <b>Tempel data</b>, atau buka Etalase dari laptop untuk hasil terbaik.</p>
+                <p>Di HP, buka halaman toko lewat Chrome, salin daftar produk (nama & harga) ke tab <b>Tempel data</b>, atau buka Postoko dari laptop untuk hasil terbaik.</p>
               </details>
             </div>
           </div>

@@ -6,16 +6,16 @@
 
 /* eslint-disable no-var */
 function collector(APP) {
-  if (window.__etalase) return window.__etalase.focus();
+  if (window.__postoko) return window.__postoko.focus();
   var host = location.hostname;
   var isTokped = /(^|\.)tokopedia\.com$/.test(host);
   var isShopee = /(^|\.)shopee\.co\.id$/.test(host);
 
   var box = document.createElement('div');
   box.setAttribute('style', 'position:fixed;z-index:2147483647;top:16px;right:16px;width:300px;background:#0f172a;color:#fff;font:500 14px/1.45 system-ui,-apple-system,sans-serif;padding:16px 18px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.35)');
-  box.innerHTML = '<div style="font-weight:800;font-size:15px;margin-bottom:6px">🛍️ Etalase</div><div data-msg>Membaca produk…</div><div data-act style="margin-top:12px;display:flex;gap:8px"></div>';
+  box.innerHTML = '<div style="font-weight:800;font-size:15px;margin-bottom:6px">🛍️ Postoko</div><div data-msg>Membaca produk…</div><div data-act style="margin-top:12px;display:flex;gap:8px"></div>';
   document.body.appendChild(box);
-  window.__etalase = { focus: function () { box.scrollIntoView(); } };
+  window.__postoko = { focus: function () { box.scrollIntoView(); } };
   var msg = function (t) { box.querySelector('[data-msg]').textContent = t; };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var txt = function (el) { return ((el && (el.innerText || el.textContent)) || '').trim(); };
@@ -219,11 +219,11 @@ function collector(APP) {
       act.appendChild(b);
     };
     var payload = encode(store);
-    btn('Buka di Etalase', true, function () { window.open(APP + '#import=' + payload, '_blank'); });
+    btn('Buka di Postoko', true, function () { window.open(APP + '#import=' + payload, '_blank'); });
     btn('Salin data', false, function () {
-      navigator.clipboard.writeText(JSON.stringify(store)).then(function () { msg('Data disalin. Tempel di tab "Tempel data" pada Etalase.'); });
+      navigator.clipboard.writeText(JSON.stringify(store)).then(function () { msg('Data disalin. Tempel di tab "Tempel data" pada Postoko.'); });
     });
-    btn('✕', false, function () { box.remove(); delete window.__etalase; });
+    btn('✕', false, function () { box.remove(); delete window.__postoko; });
   }
 
   (async function () {
