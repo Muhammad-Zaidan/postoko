@@ -31,7 +31,8 @@ async function waitForImages(node) {
 export async function nodeToPng(node, width, height) {
   await document.fonts?.ready;
   await waitForImages(node);
-  const opts = { width, height, pixelRatio: 1, cacheBust: false, style: { transform: 'none', margin: '0' } };
+  // includeQueryParams: proxied photos differ only in ?url=, and the cache would otherwise reuse the first one for all.
+  const opts = { width, height, pixelRatio: 1, cacheBust: false, includeQueryParams: true, style: { transform: 'none', margin: '0' } };
   // First pass warms html-to-image's font/image cache; the second is reliable on Safari.
   await toBlob(node, opts).catch(() => null);
   const blob = await toBlob(node, opts);

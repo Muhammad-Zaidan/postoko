@@ -171,6 +171,16 @@ function collector(APP) {
       if (!d.GetShopProduct.links.next || rows.length < 30) break;
     }
     if (!products.length) throw new Error('no products');
+    // The shop API only gives 200px photos; the product page has a 700px one. 12 = what the app selects by default.
+    msg('Mengambil foto ukuran besar…');
+    await Promise.all(products.slice(0, 12).map(function (p) {
+      var load = async function () {
+        var html = await (await fetch(location.origin + new URL(p.url).pathname)).text();
+        var m = new DOMParser().parseFromString(html, 'text/html').querySelector('meta[property="og:image"]');
+        return m && m.content;
+      };
+      return withTimeout(load(), 6000).then(function (big) { if (big) p.image = big; }, function () { /* keep the small photo */ });
+    }));
     return { name: s.shopCore.name, username: s.shopCore.domain, tagline: s.shopCore.tagLine, description: s.shopCore.description, avatar: s.shopAssets.avatar, cover: s.shopAssets.cover, location: s.location, followers: s.favoriteData.totalFavorite, sold: s.shopStats.productSold, products: products };
   }
 
